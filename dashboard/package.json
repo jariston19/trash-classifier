@@ -1,0 +1,16 @@
+{
+  "name": "trash-bin-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mongodb": "^6.18.0",
+    "serialport": "^13.0.0"
+  }
+}

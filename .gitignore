@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.venv-1/
+*.egg-info/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Environment / secrets
+.env
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+
+# KiCad local history
+.history/
+
+# Large local data (download or train separately)
+dataset/
+dataset_*/
+runs/

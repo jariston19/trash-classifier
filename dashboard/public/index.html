@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trash Bin Dashboard</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="topbar">
+        <div>
+          <h1>Trash Bin Dashboard</h1>
+          <p class="muted">Live bin status, full-event counts, and recent activity.</p>
+        </div>
+        <div class="summary">
+          <div class="summary-block">
+            <span class="summary-label">All full events</span>
+            <strong id="total-full-events">0</strong>
+          </div>
+          <div class="summary-block">
+            <span class="summary-label">Today</span>
+            <strong id="today-full-events">0</strong>
+          </div>
+          <div class="summary-block">
+            <span class="summary-label">Last refresh</span>
+            <strong id="last-refresh">--</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" id="bin-grid"></section>
+
+      <section class="panel-row">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Manual Demo Controls</h2>
+            <span class="muted">Useful while Arduino serial is not connected.</span>
+          </div>
+          <form id="manual-form" class="manual-form">
+            <label>
+              Bin
+              <select id="manual-bin" name="binType">
+                <option value="paper">Paper</option>
+                <option value="plastic">Plastic</option>
+                <option value="metal">Metal</option>
+              </select>
+            </label>
+            <div class="button-row">
+              <button type="submit" data-status="full" class="btn danger">Mark Full</button>
+              <button type="submit" data-status="empty" class="btn neutral">Mark Empty</button>
+            </div>
+          </form>
+          <div class="button-row">
+            <button class="btn secondary" data-line="FULL:paper">Send `FULL:paper`</button>
+            <button class="btn secondary" data-line="FULL:plastic">Send `FULL:plastic`</button>
+            <button class="btn secondary" data-line="FULL:metal">Send `FULL:metal`</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Recent Events</h2>
+            <span class="muted">Latest times a bin became full.</span>
+          </div>
+          <div id="recent-events" class="event-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+  </html>

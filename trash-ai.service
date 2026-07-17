@@ -1,0 +1,16 @@
+[Unit]
+Description=Trash AI Classifier
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/trash-ai
+ExecStart=/home/pi/trash-ai/run_rpi_classifier.sh
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
